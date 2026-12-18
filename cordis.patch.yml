@@ -1,0 +1,5 @@
+- insert:
+    - id: douyin-dm-reader
+      name: dsh-douyin-dm-reader
+      config:
+        enabled: true

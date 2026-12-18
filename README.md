@@ -2,12 +2,12 @@
 
 一个给 DSH 用的抖音私信只读插件。
 
-它通过本机浏览器里已经登录的抖音账号读取会话列表和最近消息，提供两个 DSH 工具：
+它优先复用本机 dsh-douyin-scroll 已保存的抖音登录态，通过只读 HTTP 通道读取会话和消息；HTTP 通道失败时再使用本机浏览器 profile，提供两个 DSH 工具：
 
-- douyin_dm_list：列出当前账号可见的私信会话、未读数和最近一条预览。
-- douyin_dm_read：按昵称或 sec_uid 读取最近消息。
+- douyin_dm_list：列出当前账号可见的私信会话、数字 peer_uid 和最近一条预览。
+- douyin_dm_read：按 peer_uid、sec_uid 或昵称读取最近消息。
 
-插件没有发私信、回消息、点赞或关注能力。登录态保存在本机的插件 profile，不会上传到仓库或远程服务。打开会话时抖音可能把消息标记为已读。
+插件没有发私信、回消息、点赞或关注能力。登录态优先复用本机 dsh-douyin-scroll 的 douyin-duty 目录（Cookie 只由本机 Python 进程读取，不会写入仓库或上传远程服务）。打开会话时抖音可能把消息标记为已读。
 
 ## 安装
 
@@ -28,7 +28,7 @@
 
 如果浏览器安装在特殊位置，可以先设置 DOUYIN_BROWSER 为浏览器完整路径。
 
-插件默认把登录 profile 和运行时数据放在 DSH_HOME/douyin-dm-reader/。也可以通过 DOUYIN_DM_HOME 指定数据目录。
+如果本机已安装 dsh-douyin-scroll，插件会自动复用 DSH_HOME/douyin-duty/chrome-profile 和对应运行状态；否则使用 DSH_HOME/douyin-dm-reader/。也可以通过 DOUYIN_DM_HOME 指定数据目录。
 
 ## 在 DSH 里使用
 
@@ -58,4 +58,8 @@
     node --check lib/chrome.mjs
     node --check tools/login.mjs
     node --check tools/dm-read.mjs
+
+
+
+
 

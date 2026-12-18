@@ -2,18 +2,53 @@
   "name": "dsh-douyin-dm-reader",
   "version": "0.1.0",
   "description": "DSH 插件：读取已登录抖音账号的私信会话（只读）",
-  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "douyin", "private-message", "mcp"],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "douyin",
+    "private-message",
+    "mcp"
+  ],
   "license": "MIT",
   "type": "module",
   "main": "index.js",
-  "exports": { ".": "./index.js", "./package.json": "./package.json" },
-  "files": ["index.js", "cordis.patch.yml", "lib", "tools", "README.md", "LICENSE", "selfcheck.mjs"],
-  "engines": { "dsh": ">=0.1.7-rc.1", "node": ">=22" },
-  "peerDependencies": { "@deepseek-ai/dsh-tools": "*", "@deepseek-ai/schemastery": "*" },
-  "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-tools": { "optional": true },
-    "@deepseek-ai/schemastery": { "optional": true }
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
   },
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
-  "repository": { "type": "git", "url": "git+https://github.com/fengyouyinli0721/read_rewire.git" }
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib",
+    "tools",
+    "README.md",
+    "LICENSE",
+    "selfcheck.mjs"
+  ],
+  "engines": {
+    "dsh": ">=0.1.7-rc.1",
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fengyouyinli0721/read_rewire.git"
+  }
 }
